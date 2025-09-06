@@ -64,15 +64,55 @@ namespace BookStore
                         }
                     case 2:
                         {
-                            SearchBook searchbook = new SearchBook();
-                            searchbook.Search();
+                            // ایجاد دسته بندی
+                            var cat1 = new Category("Programming");
+                            var cat2 = new Category("AI");
+                            var cat3 = new Category("Roman");
+
+                            // ایجاد لیست کتاب‌ها
+                            var books = new List<Book>
+                            {
+                                new Book("C# Programming", "John Doe", 29.99m, cat1),
+                                new Book("Learning ASP.NET", "Jane Smith", 39.99m, cat2),
+                                new Book("A Christmas Carol", "Charles Dickens", 90.99m, cat3),
+                                new Book("A Tale of Two Cities", "Charles Dickens", 50.99m, cat3),
+                                new Book("Beyond Good and Evil", "Friedrich Nietzsche", 20.99m, cat3),
+                                new Book("Crime and Punishment", "Fyodor Dostoyevsky", 30.99m, cat3),
+                                new Book("David Copperfield", "Charles Dickens", 80.99m, cat3),
+                                new Book("Around the World in 80 Days", "Jules Verne", 70.99m, cat3),
+                                new Book("Alice’s Adventures in Wonderland", "Lewis Carroll", 60.99m, cat3),
+                                new Book("Agnes Grey", "Anne Brontë", 70.99m, cat3)
+                            };
+
+                            // نمونه‌سازی از SearchBook
+                            SearchBook searchBook = new SearchBook(books);
+
+                            Console.Write("Enter keyword to search: ");
+                            string keyword = Console.ReadLine();
+
+                            var results = searchBook.Search(keyword);
+
+                            if (results.Count > 0)
+                            {
+                                Console.WriteLine("Results:");
+                                foreach (var book in results)
+                                {
+                                    Console.WriteLine(book);
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("No books found.");
+                            }
 
                             break;
-                           }
+                        }
                 }
+                Console.WriteLine("Nothing");
+                Console.WriteLine("Nothing2");
             }
-            Console.WriteLine("Nothing");
-            Console.WriteLine("Nothing2");
+
+
         }
     }
 }
